@@ -594,6 +594,19 @@ describe('DataStore Engine & Edge Cases', () => {
       expect(ESAMI_SCRIPT).toContain('esami_cdl=F1802Q');
     });
 
+    it('uses the expected default category column order', () => {
+      expect(dataStore.getCategories().map(c => c.name)).toEqual([
+        'Social',
+        'Fun',
+        'Reading & News',
+        'School',
+        'Programming',
+        'AI & LLMs',
+        'ImGen',
+        'Media',
+      ]);
+    });
+
     it('updates School links: removes CRV and Info, contains IR', () => {
       const links = dataStore.getLinks();
       const schoolLinks = links.filter(l => l.category === 'School');
