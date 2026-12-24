@@ -550,24 +550,48 @@ describe('DataStore Engine & Edge Cases', () => {
       expect(speechify?.url).toBe('https://platform.speechify.ai/');
     });
 
-    it('contains Sophon and respects the requested AI & LLMs column order', () => {
+    it('contains Flow, Stitch, Sophon and respects the requested AI & LLMs column order', () => {
       const links = dataStore.getLinks();
       const aiLinks = links.filter(l => l.category === 'AI & LLMs');
 
-      expect(aiLinks.map(l => l.id).slice(0, 6)).toEqual([
+      expect(aiLinks.map(l => l.id).slice(0, 8)).toEqual([
         'gemini',
         'aistudio',
         'artificialanalysis',
         'openrouter',
         'llmstats',
+        'flow',
+        'stitch',
         'sophon',
       ]);
+
+      const flow = aiLinks.find(l => l.id === 'flow');
+      expect(flow).toBeDefined();
+      expect(flow?.title).toBe('Flow');
+      expect(flow?.url).toBe('https://flow.google.com');
+      expect(flow?.aliases).toContain('flow');
+
+      const stitch = aiLinks.find(l => l.id === 'stitch');
+      expect(stitch).toBeDefined();
+      expect(stitch?.title).toBe('Stitch');
+      expect(stitch?.url).toBe('https://stitch.google.com');
+      expect(stitch?.aliases).toContain('stitch');
 
       const sophon = aiLinks.find(l => l.id === 'sophon');
       expect(sophon).toBeDefined();
       expect(sophon?.title).toBe('Sophon');
       expect(sophon?.url).toBe('https://sophon.at');
       expect(sophon?.aliases).toContain('sophon');
+    });
+
+    it('configures Unimib Orari and Esami scripts for year 2', () => {
+      expect(ORARI_SCRIPT).toContain('txtcurr=2+-+PERCORSO+COMUNE');
+      expect(ORARI_SCRIPT).toContain('anno2%5B%5D=GGG%7C2');
+      expect(ORARI_SCRIPT).toContain('ar_codes_=&ar_select_=');
+      expect(ORARI_SCRIPT).toContain('faculty_group=0#');
+
+      expect(ESAMI_SCRIPT).toContain('anno2%5B%5D=2');
+      expect(ESAMI_SCRIPT).toContain('esami_cdl=F1802Q');
     });
 
     it('updates School links: removes CRV and Info, contains IR', () => {

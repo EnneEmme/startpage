@@ -12,6 +12,7 @@ const STORAGE_MIGRATIONS_KEY = 'startpage_migrations';
 const MIGRATION_V2 = 'v2_legacy_normalization';
 const MIGRATION_V3 = 'migrated_v3_unimib_dynamic';
 const MIGRATION_V4 = 'migrated_v4_restore_unimib_scripts';
+const MIGRATION_V5 = 'migrated_v5_unimib_year2';
 
 export const ORARI_SCRIPT = `(function() {
   var parseDate = function(date) {
@@ -23,7 +24,7 @@ export const ORARI_SCRIPT = `(function() {
   var now = new Date();
   var today = parseDate(now);
   var anno = now.getMonth() >= 8 ? now.getFullYear() : now.getFullYear() - 1;
-  var url = "https://gestioneorari.didattica.unimib.it/PortaleStudentiUnimib/index.php?view=easycourse&form-type=corso&include=corso&txtcurr=1+-+PERCORSO+COMUNE&anno=" + anno + "&scuola=&corso=F1802Q&anno2%5B%5D=GGG%7C1&visualizzazione_orario=cal&date=" + today + "&periodo_didattico=&_lang=it&list=&week_grid_type=-1&ar_codes_=EC508261%7CEC512923%7CEC508282%7CEC512924%7CEC509735&ar_select_=true%7Ctrue%7Ctrue%7Ctrue%7Cfalse&col_cells=0&empty_box=0&only_grid=0&highlighted_date=0&all_events=0#";
+  var url = "https://gestioneorari.didattica.unimib.it/PortaleStudentiUnimib/index.php?view=easycourse&form-type=corso&include=corso&txtcurr=2+-+PERCORSO+COMUNE&anno=" + anno + "&scuola=&corso=F1802Q&anno2%5B%5D=GGG%7C2&visualizzazione_orario=cal&date=" + today + "&periodo_didattico=&_lang=it&list=&week_grid_type=-1&ar_codes_=&ar_select_=&col_cells=0&empty_box=0&only_grid=0&highlighted_date=0&all_events=0&faculty_group=0#";
   window.location.href = url;
 })();`;
 
@@ -39,7 +40,7 @@ export const ESAMI_SCRIPT = `(function() {
   date.setDate(date.getDate() + 60);
   var todayStr = parseDate(today);
   var dateStr = parseDate(date);
-  var url = "https://gestioneorari.didattica.unimib.it/PortaleStudentiUnimib/index.php?view=easytest&form-type=et_cdl&include=et_cdl&et_er=1&scuola=AreaScientifica-Informatica&esami_cdl=F1802Q&anno2%5B%5D=1&datefrom=" + todayStr + "&dateto=" + dateStr + "&_lang=it&list=&week_grid_type=-1&ar_codes_=&ar_select_=&col_cells=0&empty_box=0&only_grid=0&highlighted_date=0&all_events=0#";
+  var url = "https://gestioneorari.didattica.unimib.it/PortaleStudentiUnimib/index.php?view=easytest&form-type=et_cdl&include=et_cdl&et_er=1&scuola=AreaScientifica-Informatica&esami_cdl=F1802Q&anno2%5B%5D=2&datefrom=" + todayStr + "&dateto=" + dateStr + "&_lang=it&list=&week_grid_type=-1&ar_codes_=&ar_select_=&col_cells=0&empty_box=0&only_grid=0&highlighted_date=0&all_events=0#";
   window.location.href = url;
 })();`;
 
@@ -442,6 +443,20 @@ export const DEFAULT_CONFIG: StartpageConfig = {
       aliases: ['llmstats'],
       category: 'AI & LLMs',
       searchPath: '?q={}',
+    },
+    {
+      id: 'flow',
+      title: 'Flow',
+      url: 'https://flow.google.com',
+      aliases: ['flow'],
+      category: 'AI & LLMs',
+    },
+    {
+      id: 'stitch',
+      title: 'Stitch',
+      url: 'https://stitch.google.com',
+      aliases: ['stitch'],
+      category: 'AI & LLMs',
     },
     {
       id: 'sophon',
@@ -1192,6 +1207,8 @@ export class DataStore {
       [MIGRATION_V3]: normalizeUnimibDynamicItem,
       // v4 (first-party): restores built-in Unimib links to first-party scripts.
       [MIGRATION_V4]: normalizeRestoreUnimibScripts,
+      // v5 (year 2): updates built-in Unimib scripts to 2nd year URLs.
+      [MIGRATION_V5]: normalizeRestoreUnimibScripts,
     };
 
     const persistFlags = () => {

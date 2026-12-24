@@ -25,6 +25,10 @@ describe('dynamicEvaluator Engine & Edge Cases', () => {
   it('resolves unimib_orari dynamic rule correctly', () => {
     const url = getUnimibOrariUrl(mockDate);
     expect(url).toContain('date=26-07-2026');
+    expect(url).toContain('txtcurr=2+-+PERCORSO+COMUNE');
+    expect(url).toContain('anno2%5B%5D=GGG%7C2');
+    expect(url).toContain('ar_codes_=&ar_select_=');
+    expect(url).toContain('faculty_group=0#');
     expect(url).toContain('gestioneorari.didattica.unimib.it');
   });
 
@@ -49,6 +53,7 @@ describe('dynamicEvaluator Engine & Edge Cases', () => {
     const url = getUnimibEsamiUrl(mockDate);
     expect(url).toContain('datefrom=26-07-2026');
     expect(url).toContain('dateto=24-09-2026');
+    expect(url).toContain('anno2%5B%5D=2');
   });
 
   it('interpolates template placeholders in raw URLs', () => {

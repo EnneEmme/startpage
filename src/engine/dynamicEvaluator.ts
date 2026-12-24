@@ -30,7 +30,7 @@ export const getAcademicYearStart = (date: Date): number =>
 export const getUnimibOrariUrl = (currentDate: Date = new Date()): string => {
   const today = parseDateFormatted(currentDate);
   const anno = getAcademicYearStart(currentDate);
-  return `https://gestioneorari.didattica.unimib.it/PortaleStudentiUnimib/index.php?view=easycourse&form-type=corso&include=corso&txtcurr=1+-+PERCORSO+COMUNE&anno=${anno}&scuola=&corso=F1802Q&anno2%5B%5D=GGG%7C1&visualizzazione_orario=cal&date=${today}&periodo_didattico=&_lang=it&list=&week_grid_type=-1&ar_codes_=EC508261%7CEC512923%7CEC508282%7CEC512924%7CEC509735&ar_select_=true%7Ctrue%7Ctrue%7Ctrue%7Cfalse&col_cells=0&empty_box=0&only_grid=0&highlighted_date=0&all_events=0#`;
+  return `https://gestioneorari.didattica.unimib.it/PortaleStudentiUnimib/index.php?view=easycourse&form-type=corso&include=corso&txtcurr=2+-+PERCORSO+COMUNE&anno=${anno}&scuola=&corso=F1802Q&anno2%5B%5D=GGG%7C2&visualizzazione_orario=cal&date=${today}&periodo_didattico=&_lang=it&list=&week_grid_type=-1&ar_codes_=&ar_select_=&col_cells=0&empty_box=0&only_grid=0&highlighted_date=0&all_events=0&faculty_group=0#`;
 };
 
 export const getUnimibEsamiUrl = (currentDate: Date = new Date()): string => {
@@ -38,7 +38,7 @@ export const getUnimibEsamiUrl = (currentDate: Date = new Date()): string => {
   const futureDate = new Date(currentDate);
   futureDate.setDate(futureDate.getDate() + 60);
   const dateto = parseDateFormatted(futureDate);
-  return `https://gestioneorari.didattica.unimib.it/PortaleStudentiUnimib/index.php?view=easytest&form-type=et_cdl&include=et_cdl&et_er=1&scuola=AreaScientifica-Informatica&esami_cdl=F1802Q&anno2%5B%5D=1&datefrom=${todayDate}&dateto=${dateto}&_lang=it&list=&week_grid_type=-1&ar_codes_=&ar_select_=&col_cells=0&empty_box=0&only_grid=0&highlighted_date=0&all_events=0#`;
+  return `https://gestioneorari.didattica.unimib.it/PortaleStudentiUnimib/index.php?view=easytest&form-type=et_cdl&include=et_cdl&et_er=1&scuola=AreaScientifica-Informatica&esami_cdl=F1802Q&anno2%5B%5D=2&datefrom=${todayDate}&dateto=${dateto}&_lang=it&list=&week_grid_type=-1&ar_codes_=&ar_select_=&col_cells=0&empty_box=0&only_grid=0&highlighted_date=0&all_events=0#`;
 };
 
 /**
