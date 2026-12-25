@@ -550,17 +550,18 @@ describe('DataStore Engine & Edge Cases', () => {
       expect(speechify?.url).toBe('https://platform.speechify.ai/');
     });
 
-    it('contains Flow, Stitch, Sophon and respects the requested AI & LLMs column order', () => {
+    it('contains Flow, Flow Music, Stitch, Sophon and respects the requested AI & LLMs column order', () => {
       const links = dataStore.getLinks();
       const aiLinks = links.filter(l => l.category === 'AI & LLMs');
 
-      expect(aiLinks.map(l => l.id).slice(0, 8)).toEqual([
+      expect(aiLinks.map(l => l.id).slice(0, 9)).toEqual([
         'gemini',
         'aistudio',
         'artificialanalysis',
         'openrouter',
         'llmstats',
         'flow',
+        'flowmusic',
         'stitch',
         'sophon',
       ]);
@@ -570,6 +571,12 @@ describe('DataStore Engine & Edge Cases', () => {
       expect(flow?.title).toBe('Flow');
       expect(flow?.url).toBe('https://flow.google.com');
       expect(flow?.aliases).toContain('flow');
+
+      const flowMusic = aiLinks.find(l => l.id === 'flowmusic');
+      expect(flowMusic).toBeDefined();
+      expect(flowMusic?.title).toBe('Flow Music');
+      expect(flowMusic?.url).toBe('https://www.flowmusic.app');
+      expect(flowMusic?.aliases).toContain('flowmusic');
 
       const stitch = aiLinks.find(l => l.id === 'stitch');
       expect(stitch).toBeDefined();

@@ -526,6 +526,13 @@ export const DEFAULT_CONFIG: StartpageConfig = {
       category: 'AI & LLMs',
     },
     {
+      id: 'flowmusic',
+      title: 'Flow Music',
+      url: 'https://www.flowmusic.app',
+      aliases: ['flowmusic', 'flow music'],
+      category: 'AI & LLMs',
+    },
+    {
       id: 'stitch',
       title: 'Stitch',
       url: 'https://stitch.google.com',
