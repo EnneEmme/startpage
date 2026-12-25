@@ -2,26 +2,37 @@ import { describe, it, expect } from 'vitest';
 import { render, fireEvent } from '@testing-library/preact';
 import { LinkIcon } from '../src/components/LinkIcon';
 
-const URL = 'https://github.com';
+const URL = 'https://example.com';
 
 /** Re-query the favicon <img> (preact updates it in place across state changes) */
 const faviconImg = (container: ParentNode) => container.querySelector<HTMLImageElement>('img')!;
 
 describe('LinkIcon', () => {
   it('walks the provider chain on img error (google -> icon.horse -> duckduckgo)', () => {
-    const { container } = render(<LinkIcon url={URL} title="GitHub" />);
+    const { container } = render(<LinkIcon url={URL} title="Example" />);
 
-    expect(faviconImg(container).src).toContain('google.com/s2/favicons?domain=github.com');
-
-    fireEvent.error(faviconImg(container));
-    expect(faviconImg(container).src).toContain('icon.horse/icon/github.com');
+    expect(faviconImg(container).src).toContain('google.com/s2/favicons?domain=example.com');
 
     fireEvent.error(faviconImg(container));
-    expect(faviconImg(container).src).toContain('icons.duckduckgo.com/ip3/github.com.ico');
+    expect(faviconImg(container).src).toContain('icon.horse/icon/example.com');
+
+    fireEvent.error(faviconImg(container));
+    expect(faviconImg(container).src).toContain('icons.duckduckgo.com/ip3/example.com.ico');
+  });
+
+  it('skips Google s2 16x16 generic globe fallback and advances to icon.horse', () => {
+    const { container } = render(<LinkIcon url={URL} title="Example" />);
+    const img = faviconImg(container);
+    expect(img.src).toContain('google.com/s2/favicons?domain=example.com');
+
+    Object.defineProperty(img, 'naturalWidth', { value: 16, configurable: true });
+    fireEvent.load(img);
+
+    expect(faviconImg(container).src).toContain('icon.horse/icon/example.com');
   });
 
   it('makes one full cache-busting pass before falling back to the Globe retry button', () => {
-    const { container, getByRole, queryByRole } = render(<LinkIcon url={URL} title="GitHub" />);
+    const { container, getByRole, queryByRole } = render(<LinkIcon url={URL} title="Example" />);
 
     // First pass over all 3 providers, then the chain restarts with a cache
     // buster appended; after the second full failure the fallback appears.
@@ -42,7 +53,7 @@ describe('LinkIcon', () => {
   });
 
   it('the Reload icon button restarts the chain from the first provider with a cache buster', () => {
-    const { container, getByRole } = render(<LinkIcon url={URL} title="GitHub" />);
+    const { container, getByRole } = render(<LinkIcon url={URL} title="Example" />);
 
     // exhaust the chain (same 6 failures as above)
     for (let i = 0; i < 6; i++) {
@@ -53,7 +64,7 @@ describe('LinkIcon', () => {
     fireEvent.click(getByRole('button', { name: 'Reload icon' }));
 
     const img = faviconImg(container);
-    expect(img.src).toContain('google.com/s2/favicons?domain=github.com');
+    expect(img.src).toContain('google.com/s2/favicons?domain=example.com');
     expect(img.src).toContain('_cb=');
   });
 

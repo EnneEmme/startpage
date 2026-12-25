@@ -110,6 +110,18 @@ export const LinkIcon = ({ url, iconSpec, title, size = 18 }: LinkIconProps) => 
 
   const currentSrc = candidates[safeIndex];
 
+  const advanceOrRetry = () => {
+    if (candidateIndex + 1 < candidates.length) {
+      setCandidateIndex(prev => prev + 1);
+    } else if (cacheBustTime === 0) {
+      // Force one fresh cache-busting attempt across all candidates
+      setCandidateIndex(0);
+      setCacheBustTime(Date.now());
+    } else {
+      setImgError(true);
+    }
+  };
+
   return (
     <img
       src={currentSrc}
@@ -119,18 +131,22 @@ export const LinkIcon = ({ url, iconSpec, title, size = 18 }: LinkIconProps) => 
       loading="lazy"
       referrerPolicy="no-referrer"
       class={styles.faviconImg}
-      onLoad={() => setCachedFaviconIndex(domain, safeIndex)}
-      onError={() => {
-        if (candidateIndex + 1 < candidates.length) {
-          setCandidateIndex(prev => prev + 1);
-        } else if (cacheBustTime === 0) {
-          // Force one fresh cache-busting attempt across all candidates
-          setCandidateIndex(0);
-          setCacheBustTime(Date.now());
-        } else {
-          setImgError(true);
+      onLoad={e => {
+        const img = e.currentTarget;
+        // Google s2/favicons returns a 200 OK 16x16 generic globe when a domain
+        // has no favicon (even when sz=64 is requested). Skip it so the chain
+        // advances to icon.horse / DuckDuckGo instead of caching the globe.
+        if (
+          currentSrc?.includes('google.com/s2/favicons') &&
+          img.naturalWidth > 0 &&
+          img.naturalWidth <= 16
+        ) {
+          advanceOrRetry();
+          return;
         }
+        setCachedFaviconIndex(domain, safeIndex);
       }}
+      onError={advanceOrRetry}
     />
   );
 };

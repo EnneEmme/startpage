@@ -37,11 +37,39 @@ describe('iconResolver Engine', () => {
   });
 
   it('returns short multi-tier candidate list (3 providers, sz=64)', () => {
-    const candidates = getFaviconCandidates('https://mail.google.com/mail/u/0/#inbox');
+    const candidates = getFaviconCandidates('https://example.com/page');
     expect(candidates).toHaveLength(3);
-    expect(candidates[0]).toBe('https://www.google.com/s2/favicons?domain=mail.google.com&sz=64');
-    expect(candidates[1]).toBe('https://icon.horse/icon/mail.google.com');
-    expect(candidates[2]).toBe('https://icons.duckduckgo.com/ip3/mail.google.com.ico');
+    expect(candidates[0]).toBe('https://www.google.com/s2/favicons?domain=example.com&sz=64');
+    expect(candidates[1]).toBe('https://icon.horse/icon/example.com');
+    expect(candidates[2]).toBe('https://icons.duckduckgo.com/ip3/example.com.ico');
+  });
+
+  it('uses brand overrides for Gmail, GitHub (transparent SVG), and missing-favicon subdomains', () => {
+    expect(getFaviconCandidates('https://mail.google.com/mail/u/0/#inbox')[0]).toBe(
+      'https://ssl.gstatic.com/ui/v1/icons/mail/rfr/gmail.ico',
+    );
+    expect(getFaviconCandidates('https://flow.google.com')[0]).toBe(
+      'https://icon.horse/icon/flow.google.com',
+    );
+    expect(getFaviconCandidates('https://stitch.google.com')[0]).toBe(
+      'https://icon.horse/icon/stitch.google.com',
+    );
+    expect(getFaviconCandidates('https://www.flowmusic.app')[0]).toBe(
+      'https://icon.horse/icon/flowmusic.app',
+    );
+    expect(getFaviconCandidates('https://web.whatsapp.com')[0]).toBe(
+      'https://icon.horse/icon/whatsapp.com',
+    );
+    expect(getFaviconCandidates('https://app.roboflow.com')[0]).toBe(
+      'https://icon.horse/icon/roboflow.com',
+    );
+    expect(getFaviconCandidates('https://design.penpot.app')[0]).toBe(
+      'https://icon.horse/icon/penpot.app',
+    );
+    // GitHub uses an inline transparent white SVG and never gets ?_cb= appended
+    const ghCandidates = getFaviconCandidates('https://github.com', 1720000000000);
+    expect(ghCandidates[0]).toContain('data:image/svg+xml,');
+    expect(ghCandidates[0]).not.toContain('_cb=');
   });
 
   it('returns candidate list with direct brand favicon overrides for NotebookLM', () => {
